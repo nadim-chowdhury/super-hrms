@@ -1,20 +1,43 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
-  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import {
-  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -28,7 +51,10 @@ import { demoData } from "@/lib/demo-data";
 import { getInitials, getAvatarColor } from "@/lib/design-tokens";
 import { toast } from "sonner";
 
-const leaveStatusConfig: Record<string, { variant: "default" | "secondary" | "destructive" | "outline" }> = {
+const leaveStatusConfig: Record<
+  string,
+  { variant: "default" | "secondary" | "destructive" | "outline" }
+> = {
   approved: { variant: "default" },
   pending: { variant: "secondary" },
   rejected: { variant: "destructive" },
@@ -62,8 +88,12 @@ export default function LeavesPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Leave Management</h1>
-          <p className="text-sm text-muted-foreground">Apply, track, and manage leave requests</p>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Leave Management
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Apply, track, and manage leave requests
+          </p>
         </div>
         <Dialog open={applyOpen} onOpenChange={setApplyOpen}>
           <DialogTrigger render={<Button className="gap-2" />}>
@@ -73,13 +103,17 @@ export default function LeavesPage() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Apply for Leave</DialogTitle>
-              <DialogDescription>Fill in the details for your leave request.</DialogDescription>
+              <DialogDescription>
+                Fill in the details for your leave request.
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleApplyLeave} className="space-y-4">
               <div className="space-y-1.5">
                 <Label>Leave Type</Label>
                 <Select defaultValue="annual">
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="annual">Annual Leave</SelectItem>
                     <SelectItem value="sick">Sick Leave</SelectItem>
@@ -103,7 +137,13 @@ export default function LeavesPage() {
                 <Textarea placeholder="Brief reason for leave..." required />
               </div>
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setApplyOpen(false)}>Cancel</Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setApplyOpen(false)}
+                >
+                  Cancel
+                </Button>
                 <Button type="submit">Submit Request</Button>
               </DialogFooter>
             </form>
@@ -114,7 +154,11 @@ export default function LeavesPage() {
       {/* Leave Balances */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {balances.map((bal, i) => (
-          <Card key={bal.type} className="animate-slide-up" style={{ animationDelay: `${i * 60}ms` }}>
+          <Card
+            key={bal.type}
+            className="animate-slide-up"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
             <CardContent className="p-5">
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm font-medium">{bal.type} Leave</p>
@@ -122,7 +166,10 @@ export default function LeavesPage() {
                   {bal.total - bal.used} left
                 </Badge>
               </div>
-              <Progress value={(bal.used / bal.total) * 100} className="h-2 mb-2" />
+              <Progress
+                value={(bal.used / bal.total) * 100}
+                className="h-2 mb-2"
+              />
               <p className="text-xs text-muted-foreground">
                 {bal.used} used of {bal.total} days
               </p>
@@ -140,7 +187,9 @@ export default function LeavesPage() {
               <CardDescription>{filtered.length} requests</CardDescription>
             </div>
             <Select value={filter} onValueChange={(v) => v && setFilter(v)}>
-              <SelectTrigger className="w-[140px]"><SelectValue /></SelectTrigger>
+              <SelectTrigger className="w-[140px]">
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="pending">Pending</SelectItem>
@@ -170,20 +219,35 @@ export default function LeavesPage() {
                     <TableCell>
                       <div className="flex items-center gap-2">
                         <Avatar className="size-7">
-                          <AvatarFallback className="text-[9px] font-medium" style={{ background: getAvatarColor(leave.employeeName), color: "white" }}>
+                          <AvatarFallback
+                            className="text-[9px] font-medium"
+                            style={{
+                              background: getAvatarColor(leave.employeeName),
+                              color: "white",
+                            }}
+                          >
                             {getInitials(leave.employeeName)}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="text-sm font-medium">{leave.employeeName}</span>
+                        <span className="text-sm font-medium">
+                          {leave.employeeName}
+                        </span>
                       </div>
                     </TableCell>
-                    <TableCell className="hidden sm:table-cell text-sm capitalize">{leave.type}</TableCell>
+                    <TableCell className="hidden sm:table-cell text-sm capitalize">
+                      {leave.type}
+                    </TableCell>
                     <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
                       {leave.startDate} → {leave.endDate}
                     </TableCell>
                     <TableCell className="text-sm">{leave.days}d</TableCell>
                     <TableCell>
-                      <Badge variant={conf.variant} className="text-[11px] capitalize">{leave.status}</Badge>
+                      <Badge
+                        variant={conf.variant}
+                        className="text-[11px] capitalize"
+                      >
+                        {leave.status}
+                      </Badge>
                     </TableCell>
                     <TableCell className="text-right">
                       {leave.status === "pending" && (

@@ -63,7 +63,9 @@ function generateBreadcrumbs(pathname: string) {
 
   segments.forEach((segment, index) => {
     const href = "/" + segments.slice(0, index + 1).join("/");
-    const label = routeLabels[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
+    const label =
+      routeLabels[segment] ||
+      segment.charAt(0).toUpperCase() + segment.slice(1);
     crumbs.push({ label, href });
   });
 
@@ -79,7 +81,6 @@ export function TopBar() {
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 px-4">
       <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="mr-2 h-4" />
 
       <Breadcrumb className="hidden sm:flex">
         <BreadcrumbList>
@@ -121,7 +122,11 @@ export function TopBar() {
               />
             }
           >
-            <HugeiconsIcon icon={Notification01Icon} size={18} strokeWidth={1.8} />
+            <HugeiconsIcon
+              icon={Notification01Icon}
+              size={18}
+              strokeWidth={1.8}
+            />
             <Badge
               variant="destructive"
               className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 text-[10px] font-semibold"
@@ -133,19 +138,32 @@ export function TopBar() {
           <DropdownMenuContent align="end" className="w-80">
             <div className="px-3 py-2 border-b">
               <p className="text-sm font-semibold">Notifications</p>
-              <p className="text-xs text-muted-foreground">You have 5 unread notifications</p>
+              <p className="text-xs text-muted-foreground">
+                You have 5 unread notifications
+              </p>
             </div>
             <DropdownMenuItem className="flex-col items-start gap-1 py-3">
-              <span className="text-sm font-medium">Leave Request Approved</span>
-              <span className="text-xs text-muted-foreground">Your leave request for Mar 25-27 has been approved.</span>
+              <span className="text-sm font-medium">
+                Leave Request Approved
+              </span>
+              <span className="text-xs text-muted-foreground">
+                Your leave request for Mar 25-27 has been approved.
+              </span>
             </DropdownMenuItem>
             <DropdownMenuItem className="flex-col items-start gap-1 py-3">
               <span className="text-sm font-medium">New Deal Created</span>
-              <span className="text-xs text-muted-foreground">Sarah created a new deal &quot;Enterprise Plan&quot; worth $45,000.</span>
+              <span className="text-xs text-muted-foreground">
+                Sarah created a new deal &quot;Enterprise Plan&quot; worth
+                $45,000.
+              </span>
             </DropdownMenuItem>
             <DropdownMenuItem className="flex-col items-start gap-1 py-3">
-              <span className="text-sm font-medium">Performance Review Due</span>
-              <span className="text-xs text-muted-foreground">Q1 performance reviews are due by March 31st.</span>
+              <span className="text-sm font-medium">
+                Performance Review Due
+              </span>
+              <span className="text-xs text-muted-foreground">
+                Q1 performance reviews are due by March 31st.
+              </span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -172,21 +190,33 @@ export function TopBar() {
               <HugeiconsIcon icon={Sun01Icon} size={16} />
               <span>Light</span>
               {theme === "light" && (
-                <HugeiconsIcon icon={Tick01Icon} size={14} className="ml-auto" />
+                <HugeiconsIcon
+                  icon={Tick01Icon}
+                  size={14}
+                  className="ml-auto"
+                />
               )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setTheme("dark")}>
               <HugeiconsIcon icon={Moon01Icon} size={16} />
               <span>Dark</span>
               {theme === "dark" && (
-                <HugeiconsIcon icon={Tick01Icon} size={14} className="ml-auto" />
+                <HugeiconsIcon
+                  icon={Tick01Icon}
+                  size={14}
+                  className="ml-auto"
+                />
               )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => setTheme("system")}>
               <HugeiconsIcon icon={Settings01Icon} size={16} />
               <span>System</span>
               {theme === "system" && (
-                <HugeiconsIcon icon={Tick01Icon} size={14} className="ml-auto" />
+                <HugeiconsIcon
+                  icon={Tick01Icon}
+                  size={14}
+                  className="ml-auto"
+                />
               )}
             </DropdownMenuItem>
           </DropdownMenuContent>

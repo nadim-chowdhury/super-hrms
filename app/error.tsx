@@ -17,13 +17,18 @@ export default function ErrorPage({
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center space-y-6 px-4 animate-fade-in">
         <div className="space-y-2">
-          <h1 className="text-7xl font-bold tracking-tighter text-destructive">500</h1>
+          <h1 className="text-7xl font-bold tracking-tighter text-destructive">
+            500
+          </h1>
           <div className="h-1 w-16 bg-destructive/30 mx-auto rounded-full" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-semibold tracking-tight">Something went wrong</h2>
+          <h2 className="text-xl font-semibold tracking-tight">
+            Something went wrong
+          </h2>
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            An unexpected error occurred. Our team has been notified. Please try again.
+            An unexpected error occurred. Our team has been notified. Please try
+            again.
           </p>
         </div>
         <div className="flex gap-3 justify-center">

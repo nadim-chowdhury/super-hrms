@@ -14,9 +14,7 @@ export default function DashboardLayout({
       <SidebarInset>
         <TopBar />
         <div className="flex-1 overflow-auto">
-          <div className="px-4 py-6 sm:px-6 lg:px-8">
-            {children}
-          </div>
+          <div className="px-4 py-6 sm:px-6 lg:px-8">{children}</div>
         </div>
       </SidebarInset>
       <CommandPalette />

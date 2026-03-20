@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,7 +15,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -25,7 +37,9 @@ export default function SettingsPage() {
     <div className="space-y-6 max-w-4xl">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">Manage your account and application preferences</p>
+        <p className="text-sm text-muted-foreground">
+          Manage your account and application preferences
+        </p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -42,16 +56,24 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Personal Information</CardTitle>
-              <CardDescription>Update your profile photo and personal details</CardDescription>
+              <CardDescription>
+                Update your profile photo and personal details
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-center gap-6">
                 <Avatar className="size-20">
-                  <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">AC</AvatarFallback>
+                  <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">
+                    AC
+                  </AvatarFallback>
                 </Avatar>
                 <div>
-                  <Button variant="outline" size="sm">Change Photo</Button>
-                  <p className="text-xs text-muted-foreground mt-1.5">JPG, PNG. Max 2MB.</p>
+                  <Button variant="outline" size="sm">
+                    Change Photo
+                  </Button>
+                  <p className="text-xs text-muted-foreground mt-1.5">
+                    JPG, PNG. Max 2MB.
+                  </p>
                 </div>
               </div>
               <Separator />
@@ -74,7 +96,10 @@ export default function SettingsPage() {
                 </div>
                 <div className="space-y-1.5 sm:col-span-2">
                   <Label>Bio</Label>
-                  <Textarea defaultValue="Engineering Manager at Super HRMS. Building great products and leading talented teams." rows={3} />
+                  <Textarea
+                    defaultValue="Engineering Manager at Super HRMS. Building great products and leading talented teams."
+                    rows={3}
+                  />
                 </div>
               </div>
               <Button onClick={handleSave}>Save Changes</Button>
@@ -84,7 +109,9 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Change Password</CardTitle>
-              <CardDescription>Update your password for security</CardDescription>
+              <CardDescription>
+                Update your password for security
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5 max-w-sm">
@@ -101,7 +128,12 @@ export default function SettingsPage() {
                   <Input type="password" />
                 </div>
               </div>
-              <Button variant="outline" onClick={() => toast.success("Password updated")}>Update Password</Button>
+              <Button
+                variant="outline"
+                onClick={() => toast.success("Password updated")}
+              >
+                Update Password
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
@@ -122,7 +154,9 @@ export default function SettingsPage() {
                 <div className="space-y-1.5">
                   <Label>Industry</Label>
                   <Select defaultValue="technology">
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="technology">Technology</SelectItem>
                       <SelectItem value="healthcare">Healthcare</SelectItem>
@@ -134,7 +168,9 @@ export default function SettingsPage() {
                 <div className="space-y-1.5">
                   <Label>Company Size</Label>
                   <Select defaultValue="51-200">
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="1-10">1-10</SelectItem>
                       <SelectItem value="11-50">11-50</SelectItem>
@@ -158,23 +194,60 @@ export default function SettingsPage() {
         <TabsContent value="notifications" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Notification Preferences</CardTitle>
-              <CardDescription>Choose how you want to be notified</CardDescription>
+              <CardTitle className="text-base">
+                Notification Preferences
+              </CardTitle>
+              <CardDescription>
+                Choose how you want to be notified
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {[
-                { title: "Email Notifications", desc: "Receive email notifications for important updates", defaultChecked: true },
-                { title: "Leave Requests", desc: "Notify when leave requests need approval", defaultChecked: true },
-                { title: "Performance Reviews", desc: "Reminders about upcoming performance reviews", defaultChecked: true },
-                { title: "New Applicants", desc: "Get notified when new job applications arrive", defaultChecked: false },
-                { title: "Deal Updates", desc: "Receive updates on deal stage changes", defaultChecked: true },
-                { title: "Task Reminders", desc: "Get reminders about upcoming task deadlines", defaultChecked: true },
-                { title: "Weekly Digest", desc: "Receive a weekly summary of all activities", defaultChecked: false },
+                {
+                  title: "Email Notifications",
+                  desc: "Receive email notifications for important updates",
+                  defaultChecked: true,
+                },
+                {
+                  title: "Leave Requests",
+                  desc: "Notify when leave requests need approval",
+                  defaultChecked: true,
+                },
+                {
+                  title: "Performance Reviews",
+                  desc: "Reminders about upcoming performance reviews",
+                  defaultChecked: true,
+                },
+                {
+                  title: "New Applicants",
+                  desc: "Get notified when new job applications arrive",
+                  defaultChecked: false,
+                },
+                {
+                  title: "Deal Updates",
+                  desc: "Receive updates on deal stage changes",
+                  defaultChecked: true,
+                },
+                {
+                  title: "Task Reminders",
+                  desc: "Get reminders about upcoming task deadlines",
+                  defaultChecked: true,
+                },
+                {
+                  title: "Weekly Digest",
+                  desc: "Receive a weekly summary of all activities",
+                  defaultChecked: false,
+                },
               ].map((notification) => (
-                <div key={notification.title} className="flex items-center justify-between">
+                <div
+                  key={notification.title}
+                  className="flex items-center justify-between"
+                >
                   <div>
                     <p className="text-sm font-medium">{notification.title}</p>
-                    <p className="text-xs text-muted-foreground">{notification.desc}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {notification.desc}
+                    </p>
                   </div>
                   <Switch defaultChecked={notification.defaultChecked} />
                 </div>
@@ -189,33 +262,43 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Appearance</CardTitle>
-              <CardDescription>Customize the look and feel of the application</CardDescription>
+              <CardDescription>
+                Customize the look and feel of the application
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-1.5">
                 <Label>Theme</Label>
                 <Select defaultValue="system">
-                  <SelectTrigger className="w-[200px]"><SelectValue /></SelectTrigger>
+                  <SelectTrigger className="w-[200px]">
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="light">Light</SelectItem>
                     <SelectItem value="dark">Dark</SelectItem>
                     <SelectItem value="system">System</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-xs text-muted-foreground">Select a theme or follow your system preference</p>
+                <p className="text-xs text-muted-foreground">
+                  Select a theme or follow your system preference
+                </p>
               </div>
               <Separator />
               <div className="space-y-1.5">
                 <Label>Compact Mode</Label>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-muted-foreground">Reduce spacing and size of elements</p>
+                  <p className="text-xs text-muted-foreground">
+                    Reduce spacing and size of elements
+                  </p>
                   <Switch />
                 </div>
               </div>
               <div className="space-y-1.5">
                 <Label>Animations</Label>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-muted-foreground">Enable smooth transitions and micro-animations</p>
+                  <p className="text-xs text-muted-foreground">
+                    Enable smooth transitions and micro-animations
+                  </p>
                   <Switch defaultChecked />
                 </div>
               </div>
@@ -227,27 +310,67 @@ export default function SettingsPage() {
         <TabsContent value="integrations" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Connected Integrations</CardTitle>
-              <CardDescription>Manage third-party service connections</CardDescription>
+              <CardTitle className="text-base">
+                Connected Integrations
+              </CardTitle>
+              <CardDescription>
+                Manage third-party service connections
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {[
-                { name: "Slack", desc: "Team notifications and updates", connected: true },
-                { name: "Google Calendar", desc: "Sync leave and meeting schedules", connected: true },
-                { name: "Stripe", desc: "Payment processing for invoices", connected: false },
-                { name: "QuickBooks", desc: "Accounting and payroll sync", connected: false },
-                { name: "Zoom", desc: "Video meeting integration", connected: true },
-                { name: "Mailchimp", desc: "Email marketing campaigns", connected: false },
+                {
+                  name: "Slack",
+                  desc: "Team notifications and updates",
+                  connected: true,
+                },
+                {
+                  name: "Google Calendar",
+                  desc: "Sync leave and meeting schedules",
+                  connected: true,
+                },
+                {
+                  name: "Stripe",
+                  desc: "Payment processing for invoices",
+                  connected: false,
+                },
+                {
+                  name: "QuickBooks",
+                  desc: "Accounting and payroll sync",
+                  connected: false,
+                },
+                {
+                  name: "Zoom",
+                  desc: "Video meeting integration",
+                  connected: true,
+                },
+                {
+                  name: "Mailchimp",
+                  desc: "Email marketing campaigns",
+                  connected: false,
+                },
               ].map((integration) => (
-                <div key={integration.name} className="flex items-center justify-between rounded-lg border p-4">
+                <div
+                  key={integration.name}
+                  className="flex items-center justify-between rounded-lg border p-4"
+                >
                   <div>
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-medium">{integration.name}</p>
-                      {integration.connected && <Badge variant="default" className="text-[10px]">Connected</Badge>}
+                      {integration.connected && (
+                        <Badge variant="default" className="text-[10px]">
+                          Connected
+                        </Badge>
+                      )}
                     </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">{integration.desc}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {integration.desc}
+                    </p>
                   </div>
-                  <Button variant={integration.connected ? "outline" : "default"} size="sm">
+                  <Button
+                    variant={integration.connected ? "outline" : "default"}
+                    size="sm"
+                  >
                     {integration.connected ? "Disconnect" : "Connect"}
                   </Button>
                 </div>

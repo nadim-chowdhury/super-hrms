@@ -57,7 +57,9 @@ export default function DepartmentsPage() {
               <HugeiconsIcon icon={MoneyBag02Icon} size={20} />
             </div>
             <div>
-              <p className="text-2xl font-bold">${(totalBudget / 1000000).toFixed(1)}M</p>
+              <p className="text-2xl font-bold">
+                ${(totalBudget / 1000000).toFixed(1)}M
+              </p>
               <p className="text-xs text-muted-foreground">Total Budget</p>
             </div>
           </CardContent>
@@ -67,17 +69,27 @@ export default function DepartmentsPage() {
       {/* Department Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {departments.map((dept, i) => {
-          const manager = demoData.employees.find((e) => e.id === dept.managerId);
-          const managerName = manager ? `${manager.firstName} ${manager.lastName}` : "Not assigned";
+          const manager = demoData.employees.find(
+            (e) => e.id === dept.managerId,
+          );
+          const managerName = manager
+            ? `${manager.firstName} ${manager.lastName}`
+            : "Not assigned";
           const budgetUsed = Math.round(Math.random() * 30 + 50);
 
           return (
-            <Card key={dept.id} className="hover:shadow-elevated transition-all duration-200 hover:-translate-y-0.5 animate-slide-up" style={{ animationDelay: `${(i + 3) * 60}ms` }}>
+            <Card
+              key={dept.id}
+              className="hover:shadow-elevated transition-all duration-200 hover:-translate-y-0.5 animate-slide-up"
+              style={{ animationDelay: `${(i + 3) * 60}ms` }}
+            >
               <CardContent className="p-5">
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <h3 className="font-semibold text-sm">{dept.name}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{dept.description}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {dept.description}
+                    </p>
                   </div>
                   <Badge variant="outline" className="text-[10px] shrink-0">
                     {dept.headCount} people
@@ -86,19 +98,29 @@ export default function DepartmentsPage() {
 
                 <div className="flex items-center gap-2 mb-4">
                   <Avatar className="size-7">
-                    <AvatarFallback className="text-[9px] font-medium" style={{ background: getAvatarColor(managerName), color: "white" }}>
+                    <AvatarFallback
+                      className="text-[9px] font-medium"
+                      style={{
+                        background: getAvatarColor(managerName),
+                        color: "white",
+                      }}
+                    >
                       {getInitials(managerName)}
                     </AvatarFallback>
                   </Avatar>
                   <div>
                     <p className="text-xs font-medium">{managerName}</p>
-                    <p className="text-[10px] text-muted-foreground">Department Head</p>
+                    <p className="text-[10px] text-muted-foreground">
+                      Department Head
+                    </p>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-muted-foreground">Budget Utilization</span>
+                    <span className="text-muted-foreground">
+                      Budget Utilization
+                    </span>
                     <span className="font-medium">{budgetUsed}%</span>
                   </div>
                   <Progress value={budgetUsed} className="h-1.5" />

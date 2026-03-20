@@ -5,14 +5,33 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { demoData, crmDemoData } from "@/lib/demo-data";
 import { getInitials, getAvatarColor } from "@/lib/design-tokens";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 
 interface CalendarEvent {
   id: string;
@@ -38,22 +57,52 @@ export default function CalendarPage() {
   const events = useMemo<CalendarEvent[]>(() => {
     const items: CalendarEvent[] = [];
 
-    demoData.leaveRequests.filter((l) => l.status === "approved").forEach((leave) => {
-      items.push({ id: `leave-${leave.id}`, title: `${leave.employeeName} — ${leave.type} leave`, date: leave.startDate, type: "leave", person: leave.employeeName });
-    });
+    demoData.leaveRequests
+      .filter((l) => l.status === "approved")
+      .forEach((leave) => {
+        items.push({
+          id: `leave-${leave.id}`,
+          title: `${leave.employeeName} — ${leave.type} leave`,
+          date: leave.startDate,
+          type: "leave",
+          person: leave.employeeName,
+        });
+      });
 
-    crmDemoData.crmTasks.filter((t) => t.type === "meeting" || t.type === "demo").forEach((task) => {
-      items.push({ id: `meeting-${task.id}`, title: task.title, date: task.dueDate, type: "meeting", person: task.assignedTo });
-    });
+    crmDemoData.crmTasks
+      .filter((t) => t.type === "meeting" || t.type === "demo")
+      .forEach((task) => {
+        items.push({
+          id: `meeting-${task.id}`,
+          title: task.title,
+          date: task.dueDate,
+          type: "meeting",
+          person: task.assignedTo,
+        });
+      });
 
-    crmDemoData.crmTasks.filter((t) => t.type === "call" || t.type === "follow-up").forEach((task) => {
-      items.push({ id: `task-${task.id}`, title: task.title, date: task.dueDate, type: "task", person: task.assignedTo });
-    });
+    crmDemoData.crmTasks
+      .filter((t) => t.type === "call" || t.type === "follow-up")
+      .forEach((task) => {
+        items.push({
+          id: `task-${task.id}`,
+          title: task.title,
+          date: task.dueDate,
+          type: "task",
+          person: task.assignedTo,
+        });
+      });
 
     demoData.employees.forEach((emp) => {
       const joinDate = new Date(emp.joinDate);
       const bd = `${currentYear}-${String(joinDate.getMonth() + 1).padStart(2, "0")}-${String(joinDate.getDate()).padStart(2, "0")}`;
-      items.push({ id: `bday-${emp.id}`, title: `${emp.firstName}'s work anniversary`, date: bd, type: "birthday", person: `${emp.firstName} ${emp.lastName}` });
+      items.push({
+        id: `bday-${emp.id}`,
+        title: `${emp.firstName}'s work anniversary`,
+        date: bd,
+        type: "birthday",
+        person: `${emp.firstName} ${emp.lastName}`,
+      });
     });
 
     return items;
@@ -79,21 +128,32 @@ export default function CalendarPage() {
   }
 
   function prevMonth() {
-    if (currentMonth === 0) { setCurrentMonth(11); setCurrentYear((y) => y - 1); }
-    else setCurrentMonth((m) => m - 1);
+    if (currentMonth === 0) {
+      setCurrentMonth(11);
+      setCurrentYear((y) => y - 1);
+    } else setCurrentMonth((m) => m - 1);
   }
 
   function nextMonth() {
-    if (currentMonth === 11) { setCurrentMonth(0); setCurrentYear((y) => y + 1); }
-    else setCurrentMonth((m) => m + 1);
+    if (currentMonth === 11) {
+      setCurrentMonth(0);
+      setCurrentYear((y) => y + 1);
+    } else setCurrentMonth((m) => m + 1);
   }
 
-  const isToday = (day: number) => day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
+  const isToday = (day: number) =>
+    day === today.getDate() &&
+    currentMonth === today.getMonth() &&
+    currentYear === today.getFullYear();
 
   const upcomingEvents = filteredEvents
     .filter((e) => {
       const d = new Date(e.date);
-      return d.getMonth() === currentMonth && d.getFullYear() === currentYear && d.getDate() >= today.getDate();
+      return (
+        d.getMonth() === currentMonth &&
+        d.getFullYear() === currentYear &&
+        d.getDate() >= today.getDate()
+      );
     })
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 8);
@@ -103,10 +163,14 @@ export default function CalendarPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Calendar</h1>
-          <p className="text-sm text-muted-foreground">HR leaves, CRM meetings, and important dates</p>
+          <p className="text-sm text-muted-foreground">
+            HR leaves, CRM meetings, and important dates
+          </p>
         </div>
         <Select value={viewFilter} onValueChange={(v) => v && setViewFilter(v)}>
-          <SelectTrigger className="w-[150px]"><SelectValue /></SelectTrigger>
+          <SelectTrigger className="w-[150px]">
+            <SelectValue />
+          </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Events</SelectItem>
             <SelectItem value="leave">Leaves</SelectItem>
@@ -122,17 +186,28 @@ export default function CalendarPage() {
         <Card className="lg:col-span-8">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base">{MONTHS[currentMonth]} {currentYear}</CardTitle>
+              <CardTitle className="text-base">
+                {MONTHS[currentMonth]} {currentYear}
+              </CardTitle>
               <div className="flex gap-1">
-                <Button variant="ghost" size="icon-sm" onClick={prevMonth}><HugeiconsIcon icon={ArrowLeft01Icon} size={16} /></Button>
-                <Button variant="ghost" size="icon-sm" onClick={nextMonth}><HugeiconsIcon icon={ArrowRight01Icon} size={16} /></Button>
+                <Button variant="ghost" size="icon-sm" onClick={prevMonth}>
+                  <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
+                </Button>
+                <Button variant="ghost" size="icon-sm" onClick={nextMonth}>
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
+                </Button>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-7 gap-px">
               {DAYS.map((day) => (
-                <div key={day} className="text-center text-xs font-medium text-muted-foreground py-2">{day}</div>
+                <div
+                  key={day}
+                  className="text-center text-xs font-medium text-muted-foreground py-2"
+                >
+                  {day}
+                </div>
               ))}
               {calendarDays.map((day, i) => {
                 const dayEvents = day ? getEventsForDay(day) : [];
@@ -143,15 +218,24 @@ export default function CalendarPage() {
                   >
                     {day && (
                       <>
-                        <span className={`text-xs font-medium ${isToday(day) ? "text-primary font-bold" : "text-muted-foreground"}`}>{day}</span>
+                        <span
+                          className={`text-xs font-medium ${isToday(day) ? "text-primary font-bold" : "text-muted-foreground"}`}
+                        >
+                          {day}
+                        </span>
                         <div className="space-y-0.5 mt-0.5">
                           {dayEvents.slice(0, 2).map((event) => (
-                            <div key={event.id} className={`text-[9px] px-1 py-0.5 rounded border truncate ${typeStyles[event.type]}`}>
+                            <div
+                              key={event.id}
+                              className={`text-[9px] px-1 py-0.5 rounded border truncate ${typeStyles[event.type]}`}
+                            >
                               {event.title}
                             </div>
                           ))}
                           {dayEvents.length > 2 && (
-                            <p className="text-[9px] text-muted-foreground px-1">+{dayEvents.length - 2} more</p>
+                            <p className="text-[9px] text-muted-foreground px-1">
+                              +{dayEvents.length - 2} more
+                            </p>
                           )}
                         </div>
                       </>
@@ -169,23 +253,45 @@ export default function CalendarPage() {
             <CardTitle className="text-base">Upcoming</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {upcomingEvents.length > 0 ? upcomingEvents.map((event) => (
-              <div key={event.id} className="flex items-start gap-3 py-2 border-b last:border-0">
-                {event.person && (
-                  <Avatar className="size-7 mt-0.5">
-                    <AvatarFallback className="text-[9px] font-medium" style={{ background: getAvatarColor(event.person), color: "white" }}>
-                      {getInitials(event.person)}
-                    </AvatarFallback>
-                  </Avatar>
-                )}
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium truncate">{event.title}</p>
-                  <p className="text-[10px] text-muted-foreground">{event.date}</p>
+            {upcomingEvents.length > 0 ? (
+              upcomingEvents.map((event) => (
+                <div
+                  key={event.id}
+                  className="flex items-start gap-3 py-2 border-b last:border-0"
+                >
+                  {event.person && (
+                    <Avatar className="size-7 mt-0.5">
+                      <AvatarFallback
+                        className="text-[9px] font-medium"
+                        style={{
+                          background: getAvatarColor(event.person),
+                          color: "white",
+                        }}
+                      >
+                        {getInitials(event.person)}
+                      </AvatarFallback>
+                    </Avatar>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium truncate">
+                      {event.title}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {event.date}
+                    </p>
+                  </div>
+                  <Badge
+                    variant="outline"
+                    className={`text-[9px] capitalize shrink-0 ${typeStyles[event.type]}`}
+                  >
+                    {event.type}
+                  </Badge>
                 </div>
-                <Badge variant="outline" className={`text-[9px] capitalize shrink-0 ${typeStyles[event.type]}`}>{event.type}</Badge>
-              </div>
-            )) : (
-              <p className="text-xs text-muted-foreground text-center py-4">No upcoming events</p>
+              ))
+            ) : (
+              <p className="text-xs text-muted-foreground text-center py-4">
+                No upcoming events
+              </p>
             )}
           </CardContent>
         </Card>

@@ -2,7 +2,13 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -80,7 +86,8 @@ const kpiCards = [
 export default function HrmDashboardPage() {
   const departmentData = useMemo(() => {
     return demoData.departments.map((dept) => ({
-      name: dept.name.length > 10 ? dept.name.substring(0, 10) + "…" : dept.name,
+      name:
+        dept.name.length > 10 ? dept.name.substring(0, 10) + "…" : dept.name,
       fullName: dept.name,
       headCount: dept.headCount,
     }));
@@ -116,12 +123,48 @@ export default function HrmDashboardPage() {
   ];
 
   const recentActivities = [
-    { id: 1, user: "Jordan Patel", action: "clocked in", time: "2 min ago", type: "attendance" },
-    { id: 2, user: "Morgan Nakamura", action: "submitted leave request", time: "15 min ago", type: "leave" },
-    { id: 3, user: "Casey Santos", action: "completed performance review", time: "1 hour ago", type: "performance" },
-    { id: 4, user: "Cameron Kim", action: "was promoted to Senior Engineer", time: "2 hours ago", type: "promotion" },
-    { id: 5, user: "Riley Okonkwo", action: "joined Engineering team", time: "3 hours ago", type: "onboarding" },
-    { id: 6, user: "Taylor Mueller", action: "requested overtime approval", time: "4 hours ago", type: "attendance" },
+    {
+      id: 1,
+      user: "Jordan Patel",
+      action: "clocked in",
+      time: "2 min ago",
+      type: "attendance",
+    },
+    {
+      id: 2,
+      user: "Morgan Nakamura",
+      action: "submitted leave request",
+      time: "15 min ago",
+      type: "leave",
+    },
+    {
+      id: 3,
+      user: "Casey Santos",
+      action: "completed performance review",
+      time: "1 hour ago",
+      type: "performance",
+    },
+    {
+      id: 4,
+      user: "Cameron Kim",
+      action: "was promoted to Senior Engineer",
+      time: "2 hours ago",
+      type: "promotion",
+    },
+    {
+      id: 5,
+      user: "Riley Okonkwo",
+      action: "joined Engineering team",
+      time: "3 hours ago",
+      type: "onboarding",
+    },
+    {
+      id: 6,
+      user: "Taylor Mueller",
+      action: "requested overtime approval",
+      time: "4 hours ago",
+      type: "attendance",
+    },
   ];
 
   const upcomingBirthdays = [
@@ -147,12 +190,19 @@ export default function HrmDashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpiCards.map((card, index) => (
           <Link key={card.title} href={card.href}>
-            <Card className="transition-all duration-200 hover:shadow-elevated hover:-translate-y-0.5 group cursor-pointer animate-slide-up" style={{ animationDelay: `${index * 60}ms` }}>
+            <Card
+              className="transition-all duration-200 hover:shadow-elevated hover:-translate-y-0.5 group cursor-pointer animate-slide-up"
+              style={{ animationDelay: `${index * 60}ms` }}
+            >
               <CardContent className="p-5">
                 <div className="flex items-start justify-between">
                   <div className="space-y-2">
-                    <p className="text-sm text-muted-foreground">{card.title}</p>
-                    <p className="text-2xl font-bold tracking-tight">{card.value}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {card.title}
+                    </p>
+                    <p className="text-2xl font-bold tracking-tight">
+                      {card.value}
+                    </p>
                     <div className="flex items-center gap-1.5">
                       <span
                         className={`flex items-center gap-0.5 text-xs font-medium ${
@@ -162,16 +212,26 @@ export default function HrmDashboardPage() {
                         }`}
                       >
                         <HugeiconsIcon
-                          icon={card.changeType === "positive" ? ArrowUpRight01Icon : ArrowDownRight01Icon}
+                          icon={
+                            card.changeType === "positive"
+                              ? ArrowUpRight01Icon
+                              : ArrowDownRight01Icon
+                          }
                           size={14}
                         />
                         {card.change}
                       </span>
-                      <span className="text-xs text-muted-foreground">{card.description}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {card.description}
+                      </span>
                     </div>
                   </div>
                   <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-200">
-                    <HugeiconsIcon icon={card.icon} size={20} strokeWidth={1.8} />
+                    <HugeiconsIcon
+                      icon={card.icon}
+                      size={20}
+                      strokeWidth={1.8}
+                    />
                   </div>
                 </div>
               </CardContent>
@@ -191,10 +251,26 @@ export default function HrmDashboardPage() {
           <CardContent>
             <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={departmentData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
+                <BarChart
+                  data={departmentData}
+                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke="var(--border)"
+                    vertical={false}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fontSize: 11, fill: "var(--muted-foreground)" }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <RechartsTooltip
                     contentStyle={{
                       background: "var(--popover)",
@@ -203,9 +279,16 @@ export default function HrmDashboardPage() {
                       fontSize: "12px",
                       boxShadow: "var(--shadow-elevated)",
                     }}
-                    labelFormatter={(_, payload) => payload?.[0]?.payload?.fullName || ""}
+                    labelFormatter={(_, payload) =>
+                      payload?.[0]?.payload?.fullName || ""
+                    }
                   />
-                  <Bar dataKey="headCount" fill="var(--primary)" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                  <Bar
+                    dataKey="headCount"
+                    fill="var(--primary)"
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={40}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -233,7 +316,10 @@ export default function HrmDashboardPage() {
                     strokeWidth={0}
                   >
                     {leaveTypeData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={pieColors[index % pieColors.length]} />
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={pieColors[index % pieColors.length]}
+                      />
                     ))}
                   </Pie>
                   <RechartsTooltip
@@ -250,7 +336,10 @@ export default function HrmDashboardPage() {
             </div>
             <div className="flex flex-wrap gap-3 justify-center mt-2">
               {leaveTypeData.map((entry, index) => (
-                <div key={entry.name} className="flex items-center gap-1.5 text-xs">
+                <div
+                  key={entry.name}
+                  className="flex items-center gap-1.5 text-xs"
+                >
                   <div
                     className="size-2.5 rounded-full"
                     style={{ background: pieColors[index % pieColors.length] }}
@@ -283,7 +372,10 @@ export default function HrmDashboardPage() {
                   <Avatar className="size-8 mt-0.5">
                     <AvatarFallback
                       className="text-[10px] font-medium"
-                      style={{ background: getAvatarColor(activity.user), color: "white" }}
+                      style={{
+                        background: getAvatarColor(activity.user),
+                        color: "white",
+                      }}
                     >
                       {getInitials(activity.user)}
                     </AvatarFallback>
@@ -291,7 +383,9 @@ export default function HrmDashboardPage() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm">
                       <span className="font-medium">{activity.user}</span>{" "}
-                      <span className="text-muted-foreground">{activity.action}</span>
+                      <span className="text-muted-foreground">
+                        {activity.action}
+                      </span>
                     </p>
                     <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
                       <HugeiconsIcon icon={Clock01Icon} size={12} />
@@ -323,26 +417,43 @@ export default function HrmDashboardPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {pendingLeaves.map((leave) => (
-              <div key={leave.id} className="flex items-center gap-3 rounded-lg border p-3">
+              <div
+                key={leave.id}
+                className="flex items-center gap-3 rounded-lg border p-3"
+              >
                 <Avatar className="size-8">
                   <AvatarFallback
                     className="text-[10px] font-medium"
-                    style={{ background: getAvatarColor(leave.employeeName), color: "white" }}
+                    style={{
+                      background: getAvatarColor(leave.employeeName),
+                      color: "white",
+                    }}
                   >
                     {getInitials(leave.employeeName)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium truncate">{leave.employeeName}</p>
+                  <p className="text-sm font-medium truncate">
+                    {leave.employeeName}
+                  </p>
                   <p className="text-xs text-muted-foreground">
-                    {leave.type.charAt(0).toUpperCase() + leave.type.slice(1)} · {leave.days} day{leave.days > 1 ? "s" : ""}
+                    {leave.type.charAt(0).toUpperCase() + leave.type.slice(1)} ·{" "}
+                    {leave.days} day{leave.days > 1 ? "s" : ""}
                   </p>
                 </div>
                 <div className="flex gap-1">
-                  <Button size="icon-sm" variant="ghost" className="size-7 text-success hover:text-success hover:bg-success/10">
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    className="size-7 text-success hover:text-success hover:bg-success/10"
+                  >
                     <HugeiconsIcon icon={Tick01Icon} size={16} />
                   </Button>
-                  <Button size="icon-sm" variant="ghost" className="size-7 text-destructive hover:text-destructive hover:bg-destructive/10">
+                  <Button
+                    size="icon-sm"
+                    variant="ghost"
+                    className="size-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+                  >
                     <HugeiconsIcon icon={Cancel01Icon} size={16} />
                   </Button>
                 </div>
@@ -363,14 +474,21 @@ export default function HrmDashboardPage() {
                   <Avatar className="size-8">
                     <AvatarFallback
                       className="text-[10px] font-medium"
-                      style={{ background: getAvatarColor(person.name), color: "white" }}
+                      style={{
+                        background: getAvatarColor(person.name),
+                        color: "white",
+                      }}
                     >
                       {getInitials(person.name)}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium truncate">{person.name}</p>
-                    <p className="text-xs text-muted-foreground">{person.date}</p>
+                    <p className="text-sm font-medium truncate">
+                      {person.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {person.date}
+                    </p>
                   </div>
                   <Badge variant="outline" className="text-[10px] shrink-0">
                     {person.department}
@@ -388,27 +506,64 @@ export default function HrmDashboardPage() {
               <div>
                 <div className="flex items-center justify-between text-sm mb-1.5">
                   <span className="text-muted-foreground">Open Positions</span>
-                  <span className="font-medium">{demoData.jobPostings.filter((j) => j.status === "open").length}</span>
+                  <span className="font-medium">
+                    {
+                      demoData.jobPostings.filter((j) => j.status === "open")
+                        .length
+                    }
+                  </span>
                 </div>
                 <Progress value={70} className="h-1.5" />
               </div>
               <div>
                 <div className="flex items-center justify-between text-sm mb-1.5">
-                  <span className="text-muted-foreground">Reviews Complete</span>
+                  <span className="text-muted-foreground">
+                    Reviews Complete
+                  </span>
                   <span className="font-medium">
-                    {demoData.performanceReviews.filter((r) => r.status === "completed").length}/{demoData.performanceReviews.length}
+                    {
+                      demoData.performanceReviews.filter(
+                        (r) => r.status === "completed",
+                      ).length
+                    }
+                    /{demoData.performanceReviews.length}
                   </span>
                 </div>
-                <Progress value={Math.round((demoData.performanceReviews.filter((r) => r.status === "completed").length / demoData.performanceReviews.length) * 100)} className="h-1.5" />
+                <Progress
+                  value={Math.round(
+                    (demoData.performanceReviews.filter(
+                      (r) => r.status === "completed",
+                    ).length /
+                      demoData.performanceReviews.length) *
+                      100,
+                  )}
+                  className="h-1.5"
+                />
               </div>
               <div>
                 <div className="flex items-center justify-between text-sm mb-1.5">
-                  <span className="text-muted-foreground">Payroll Processed</span>
+                  <span className="text-muted-foreground">
+                    Payroll Processed
+                  </span>
                   <span className="font-medium">
-                    {demoData.payrollRecords.filter((p) => p.status === "processed").length}/{demoData.payrollRecords.length}
+                    {
+                      demoData.payrollRecords.filter(
+                        (p) => p.status === "processed",
+                      ).length
+                    }
+                    /{demoData.payrollRecords.length}
                   </span>
                 </div>
-                <Progress value={Math.round((demoData.payrollRecords.filter((p) => p.status === "processed").length / demoData.payrollRecords.length) * 100)} className="h-1.5" />
+                <Progress
+                  value={Math.round(
+                    (demoData.payrollRecords.filter(
+                      (p) => p.status === "processed",
+                    ).length /
+                      demoData.payrollRecords.length) *
+                      100,
+                  )}
+                  className="h-1.5"
+                />
               </div>
             </CardContent>
           </Card>

@@ -53,7 +53,13 @@ import { demoData } from "@/lib/demo-data";
 import { getInitials, getAvatarColor } from "@/lib/design-tokens";
 import { toast } from "sonner";
 
-const statusConfig: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
+const statusConfig: Record<
+  string,
+  {
+    label: string;
+    variant: "default" | "secondary" | "destructive" | "outline";
+  }
+> = {
   active: { label: "Active", variant: "default" },
   "on-leave": { label: "On Leave", variant: "secondary" },
   probation: { label: "Probation", variant: "outline" },
@@ -76,16 +82,23 @@ export default function EmployeesPage() {
         `${emp.firstName} ${emp.lastName} ${emp.email} ${emp.designation}`
           .toLowerCase()
           .includes(search.toLowerCase());
-      const matchesDept = departmentFilter === "all" || emp.department === departmentFilter;
-      const matchesStatus = statusFilter === "all" || emp.status === statusFilter;
+      const matchesDept =
+        departmentFilter === "all" || emp.department === departmentFilter;
+      const matchesStatus =
+        statusFilter === "all" || emp.status === statusFilter;
       return matchesSearch && matchesDept && matchesStatus;
     });
   }, [search, departmentFilter, statusFilter]);
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
-  const paginated = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const paginated = filtered.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
-  const departments = [...new Set(demoData.employees.map((e) => e.department))].sort();
+  const departments = [
+    ...new Set(demoData.employees.map((e) => e.department)),
+  ].sort();
 
   function handleAddEmployee(e: React.FormEvent) {
     e.preventDefault();
@@ -112,7 +125,9 @@ export default function EmployeesPage() {
           <DialogContent className="max-w-lg">
             <DialogHeader>
               <DialogTitle>Add New Employee</DialogTitle>
-              <DialogDescription>Enter the employee details below.</DialogDescription>
+              <DialogDescription>
+                Enter the employee details below.
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleAddEmployee} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
@@ -127,27 +142,46 @@ export default function EmployeesPage() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="add-email">Email</Label>
-                <Input id="add-email" type="email" placeholder="john@company.com" required />
+                <Input
+                  id="add-email"
+                  type="email"
+                  placeholder="john@company.com"
+                  required
+                />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="add-dept">Department</Label>
                   <Select defaultValue="Engineering">
-                    <SelectTrigger id="add-dept"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="add-dept">
+                      <SelectValue />
+                    </SelectTrigger>
                     <SelectContent>
                       {departments.map((d) => (
-                        <SelectItem key={d} value={d}>{d}</SelectItem>
+                        <SelectItem key={d} value={d}>
+                          {d}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="add-role">Designation</Label>
-                  <Input id="add-role" placeholder="Software Engineer" required />
+                  <Input
+                    id="add-role"
+                    placeholder="Software Engineer"
+                    required
+                  />
                 </div>
               </div>
               <DialogFooter>
-                <Button type="button" variant="outline" onClick={() => setAddDialogOpen(false)}>Cancel</Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setAddDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
                 <Button type="submit">Add Employee</Button>
               </DialogFooter>
             </form>
@@ -160,27 +194,56 @@ export default function EmployeesPage() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1 max-w-sm">
-              <HugeiconsIcon icon={Search01Icon} size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <HugeiconsIcon
+                icon={Search01Icon}
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
               <Input
                 placeholder="Search employees..."
                 value={search}
-                onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setCurrentPage(1);
+                }}
                 className="pl-9"
               />
             </div>
-            <Select value={departmentFilter} onValueChange={(v) => { if (v) { setDepartmentFilter(v); setCurrentPage(1); } }}>
+            <Select
+              value={departmentFilter}
+              onValueChange={(v) => {
+                if (v) {
+                  setDepartmentFilter(v);
+                  setCurrentPage(1);
+                }
+              }}
+            >
               <SelectTrigger className="w-[180px]">
-                <HugeiconsIcon icon={FilterIcon} size={14} className="mr-1.5 text-muted-foreground" />
+                <HugeiconsIcon
+                  icon={FilterIcon}
+                  size={14}
+                  className="mr-1.5 text-muted-foreground"
+                />
                 <SelectValue placeholder="Department" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Departments</SelectItem>
                 {departments.map((d) => (
-                  <SelectItem key={d} value={d}>{d}</SelectItem>
+                  <SelectItem key={d} value={d}>
+                    {d}
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={statusFilter} onValueChange={(v) => { if (v) { setStatusFilter(v); setCurrentPage(1); } }}>
+            <Select
+              value={statusFilter}
+              onValueChange={(v) => {
+                if (v) {
+                  setStatusFilter(v);
+                  setCurrentPage(1);
+                }
+              }}
+            >
               <SelectTrigger className="w-[150px]">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
@@ -193,10 +256,18 @@ export default function EmployeesPage() {
               </SelectContent>
             </Select>
             <div className="flex gap-1 ml-auto">
-              <Button variant={viewMode === "table" ? "secondary" : "ghost"} size="icon-sm" onClick={() => setViewMode("table")}>
+              <Button
+                variant={viewMode === "table" ? "secondary" : "ghost"}
+                size="icon-sm"
+                onClick={() => setViewMode("table")}
+              >
                 <HugeiconsIcon icon={Menu01Icon} size={16} />
               </Button>
-              <Button variant={viewMode === "grid" ? "secondary" : "ghost"} size="icon-sm" onClick={() => setViewMode("grid")}>
+              <Button
+                variant={viewMode === "grid" ? "secondary" : "ghost"}
+                size="icon-sm"
+                onClick={() => setViewMode("grid")}
+              >
                 <HugeiconsIcon icon={GridViewIcon} size={16} />
               </Button>
             </div>
@@ -211,8 +282,12 @@ export default function EmployeesPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Employee</TableHead>
-                <TableHead className="hidden md:table-cell">Department</TableHead>
-                <TableHead className="hidden lg:table-cell">Designation</TableHead>
+                <TableHead className="hidden md:table-cell">
+                  Department
+                </TableHead>
+                <TableHead className="hidden lg:table-cell">
+                  Designation
+                </TableHead>
                 <TableHead className="hidden sm:table-cell">Status</TableHead>
                 <TableHead className="hidden lg:table-cell">Location</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
@@ -225,35 +300,60 @@ export default function EmployeesPage() {
                 return (
                   <TableRow key={emp.id} className="group">
                     <TableCell>
-                      <Link href={`/hrm/employees/${emp.id}`} className="flex items-center gap-3 hover:underline">
+                      <Link
+                        href={`/hrm/employees/${emp.id}`}
+                        className="flex items-center gap-3 hover:underline"
+                      >
                         <Avatar className="size-8">
-                          <AvatarFallback className="text-[10px] font-medium" style={{ background: getAvatarColor(fullName), color: "white" }}>
+                          <AvatarFallback
+                            className="text-[10px] font-medium"
+                            style={{
+                              background: getAvatarColor(fullName),
+                              color: "white",
+                            }}
+                          >
                             {getInitials(fullName)}
                           </AvatarFallback>
                         </Avatar>
                         <div>
                           <p className="font-medium text-sm">{fullName}</p>
-                          <p className="text-xs text-muted-foreground">{emp.email}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {emp.email}
+                          </p>
                         </div>
                       </Link>
                     </TableCell>
-                    <TableCell className="hidden md:table-cell text-sm">{emp.department}</TableCell>
-                    <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">{emp.designation}</TableCell>
-                    <TableCell className="hidden sm:table-cell">
-                      <Badge variant={config.variant} className="text-[11px]">{config.label}</Badge>
+                    <TableCell className="hidden md:table-cell text-sm">
+                      {emp.department}
                     </TableCell>
-                    <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">{emp.location}</TableCell>
+                    <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">
+                      {emp.designation}
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <Badge variant={config.variant} className="text-[11px]">
+                        {config.label}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="hidden lg:table-cell text-sm text-muted-foreground">
+                      {emp.location}
+                    </TableCell>
                     <TableCell className="text-right">
                       <DropdownMenu>
-                        <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
+                        <DropdownMenuTrigger
+                          render={<Button variant="ghost" size="icon-sm" />}
+                        >
                           <HugeiconsIcon icon={MoreHorizontalIcon} size={16} />
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem render={<Link href={`/hrm/employees/${emp.id}`} />}>
+                          <DropdownMenuItem
+                            render={<Link href={`/hrm/employees/${emp.id}`} />}
+                          >
                             View Profile
                           </DropdownMenuItem>
                           <DropdownMenuItem>Edit</DropdownMenuItem>
-                          <DropdownMenuItem className="text-destructive">Deactivate</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive">
+                            Deactivate
+                          </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -274,14 +374,29 @@ export default function EmployeesPage() {
                 <Card className="hover:shadow-elevated transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
                   <CardContent className="p-5 text-center">
                     <Avatar className="size-14 mx-auto mb-3">
-                      <AvatarFallback className="text-lg font-semibold" style={{ background: getAvatarColor(fullName), color: "white" }}>
+                      <AvatarFallback
+                        className="text-lg font-semibold"
+                        style={{
+                          background: getAvatarColor(fullName),
+                          color: "white",
+                        }}
+                      >
                         {getInitials(fullName)}
                       </AvatarFallback>
                     </Avatar>
                     <p className="font-semibold text-sm">{fullName}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{emp.designation}</p>
-                    <Badge variant={config.variant} className="mt-2 text-[10px]">{config.label}</Badge>
-                    <p className="text-xs text-muted-foreground mt-2">{emp.department}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {emp.designation}
+                    </p>
+                    <Badge
+                      variant={config.variant}
+                      className="mt-2 text-[10px]"
+                    >
+                      {config.label}
+                    </Badge>
+                    <p className="text-xs text-muted-foreground mt-2">
+                      {emp.department}
+                    </p>
                   </CardContent>
                 </Card>
               </Link>
@@ -294,7 +409,9 @@ export default function EmployeesPage() {
       {totalPages > 1 && (
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Showing {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filtered.length)} of {filtered.length}
+            Showing {(currentPage - 1) * PAGE_SIZE + 1}–
+            {Math.min(currentPage * PAGE_SIZE, filtered.length)} of{" "}
+            {filtered.length}
           </p>
           <div className="flex items-center gap-2">
             <Button

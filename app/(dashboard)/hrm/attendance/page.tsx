@@ -1,15 +1,30 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
-  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table";
 import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -36,7 +51,11 @@ export default function AttendancePage() {
   const [selectedMonth, setSelectedMonth] = useState("3");
 
   const attendance = useMemo(() => {
-    return demoData.generateMonthAttendance("emp-1", 2026, parseInt(selectedMonth));
+    return demoData.generateMonthAttendance(
+      "emp-1",
+      2026,
+      parseInt(selectedMonth),
+    );
   }, [selectedMonth]);
 
   const stats = useMemo(() => {
@@ -62,7 +81,9 @@ export default function AttendancePage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Attendance</h1>
-          <p className="text-sm text-muted-foreground">Track and manage employee attendance</p>
+          <p className="text-sm text-muted-foreground">
+            Track and manage employee attendance
+          </p>
         </div>
         <Button
           onClick={handleClockAction}
@@ -79,13 +100,21 @@ export default function AttendancePage() {
         <Card className="border-primary/20 bg-primary/5 animate-scale-in">
           <CardContent className="p-4 flex items-center gap-4">
             <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <HugeiconsIcon icon={Timer01Icon} size={20} className="text-primary" />
+              <HugeiconsIcon
+                icon={Timer01Icon}
+                size={20}
+                className="text-primary"
+              />
             </div>
             <div>
               <p className="text-sm font-medium">You&apos;re clocked in</p>
-              <p className="text-2xl font-bold tracking-tight font-mono text-primary">08:32:15</p>
+              <p className="text-2xl font-bold tracking-tight font-mono text-primary">
+                08:32:15
+              </p>
             </div>
-            <Badge className="ml-auto" variant="outline">Today: 09:00 AM</Badge>
+            <Badge className="ml-auto" variant="outline">
+              Today: 09:00 AM
+            </Badge>
           </CardContent>
         </Card>
       )}
@@ -93,7 +122,11 @@ export default function AttendancePage() {
       {/* Stats */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, i) => (
-          <Card key={stat.label} className="animate-slide-up" style={{ animationDelay: `${i * 60}ms` }}>
+          <Card
+            key={stat.label}
+            className="animate-slide-up"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
             <CardContent className="p-5 flex items-center gap-4">
               <div className="size-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                 <HugeiconsIcon icon={stat.icon} size={20} strokeWidth={1.8} />
@@ -115,7 +148,10 @@ export default function AttendancePage() {
               <CardTitle className="text-base">Attendance Log</CardTitle>
               <CardDescription>Your attendance records</CardDescription>
             </div>
-            <Select value={selectedMonth} onValueChange={(v) => v && setSelectedMonth(v)}>
+            <Select
+              value={selectedMonth}
+              onValueChange={(v) => v && setSelectedMonth(v)}
+            >
               <SelectTrigger className="w-[140px]">
                 <SelectValue />
               </SelectTrigger>
@@ -142,13 +178,25 @@ export default function AttendancePage() {
               {attendance.slice(0, 15).map((record) => (
                 <TableRow key={record.id}>
                   <TableCell className="text-sm font-medium">
-                    {new Date(record.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
+                    {new Date(record.date).toLocaleDateString("en-US", {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric",
+                    })}
                   </TableCell>
-                  <TableCell className="text-sm">{record.clockIn || "—"}</TableCell>
-                  <TableCell className="text-sm">{record.clockOut || "—"}</TableCell>
-                  <TableCell className="text-sm">{record.hours > 0 ? `${record.hours}h` : "—"}</TableCell>
+                  <TableCell className="text-sm">
+                    {record.clockIn || "—"}
+                  </TableCell>
+                  <TableCell className="text-sm">
+                    {record.clockOut || "—"}
+                  </TableCell>
+                  <TableCell className="text-sm">
+                    {record.hours > 0 ? `${record.hours}h` : "—"}
+                  </TableCell>
                   <TableCell>
-                    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${statusColors[record.status] || ""}`}>
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${statusColors[record.status] || ""}`}
+                    >
                       {record.status}
                     </span>
                   </TableCell>
